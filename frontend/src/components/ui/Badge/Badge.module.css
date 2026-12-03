@@ -1,0 +1,7 @@
+@reference "../../../styles/theme.css";
+
+.badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold; }
+.neutral { @apply bg-slate-100 text-slate-700; }
+.success { @apply bg-brand-100 text-brand-700; }
+.deal { @apply bg-red-100 text-deal; }
+.demo { @apply bg-amber-100 text-amber-800; }

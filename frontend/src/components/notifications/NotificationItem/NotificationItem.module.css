@@ -1,0 +1,7 @@
+@reference "../../../styles/theme.css";
+
+.row { @apply flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between; }
+.title { @apply text-sm font-semibold; }
+.unread { @apply border-l-4 border-l-brand-500; }
+.message { @apply mt-1 text-sm whitespace-pre-line break-words text-slate-600; }
+.meta { @apply mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500; }
