@@ -1,0 +1,9 @@
+@reference "../styles/theme.css";
+
+.section { @apply mb-6; }
+.toolbar { @apply mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between; }
+.toolbarActions { @apply flex flex-wrap gap-2; }
+.resultsTitle { @apply text-sm text-slate-600; }
+.stack { @apply flex flex-col gap-3; }
+.warning { @apply mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800; }
+.error { @apply mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700; }

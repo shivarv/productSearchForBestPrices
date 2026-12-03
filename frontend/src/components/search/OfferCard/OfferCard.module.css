@@ -1,0 +1,11 @@
+@reference "../../../styles/theme.css";
+
+.row { @apply flex items-start gap-3; }
+.thumb { @apply h-14 w-14 shrink-0 rounded-lg bg-slate-100 object-cover; }
+.body { @apply min-w-0 flex-1; }
+.title { @apply truncate text-sm font-medium; }
+.meta { @apply mt-0.5 text-xs text-slate-500; }
+.priceCol { @apply text-right; }
+.price { @apply text-base font-semibold; }
+.unit { @apply text-xs text-brand-700; }
+.badges { @apply mt-1 flex flex-wrap gap-1; }
