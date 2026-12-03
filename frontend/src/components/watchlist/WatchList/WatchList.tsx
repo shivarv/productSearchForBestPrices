@@ -13,8 +13,9 @@ interface Props {
 export function WatchList({ items, ...handlers }: Props) {
   if (items.length === 0) {
     return (
-      <EmptyState title="Nothing tracked yet">
-        Add something like “milk” or “chicken breast” above.
+      <EmptyState title="Nothing tracked yet" icon="list">
+        Add something like “milk” or “chicken breast” above and we’ll alert you when it gets
+        cheap.
       </EmptyState>
     );
   }

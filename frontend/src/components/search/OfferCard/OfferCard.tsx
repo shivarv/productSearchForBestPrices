@@ -1,41 +1,47 @@
 import type { Offer } from "../../../types";
-import { money, unitLabel } from "../../../utils/format";
+import { money } from "../../../utils/format";
 import { Badge } from "../../ui/Badge/Badge";
 import { Card } from "../../ui/Card/Card";
 import { DemoBadge } from "../../ui/DemoBadge/DemoBadge";
+import { RetailerMark } from "../../ui/RetailerMark/RetailerMark";
 import styles from "./OfferCard.module.css";
 
 export function OfferCard({ offer, best }: { offer: Offer; best?: boolean }) {
-  const perUnit = unitLabel(offer);
+  const retailer = offer.retailer ?? "Store";
+  const hasUnit = offer.unit && offer.unit_price;
+
   return (
-    <Card>
+    <Card interactive className={`${styles.card} ${best ? styles.best : ""}`}>
       <div className={styles.row}>
-        {offer.image_url ? (
-          <img src={offer.image_url} alt="" className={styles.thumb} loading="lazy" />
-        ) : (
-          <div className={styles.thumb} aria-hidden />
-        )}
+        <RetailerMark retailer={retailer} imageUrl={offer.image_url} />
         <div className={styles.body}>
           <p className={styles.title} title={offer.title}>
             {offer.url ? (
-              <a href={offer.url} target="_blank" rel="noreferrer">
+              <a href={offer.url} target="_blank" rel="noreferrer" className={styles.link}>
                 {offer.title}
               </a>
             ) : (
               offer.title
             )}
           </p>
-          <p className={styles.meta}>
-            {offer.retailer ?? "Unknown store"} · {offer.source}
-          </p>
-          <div className={styles.badges}>
-            {best && <Badge tone="success">Best price</Badge>}
+          <div className={styles.meta}>
+            <span>{retailer}</span>
+            {best && <Badge tone="success">Best value</Badge>}
             <DemoBadge source={offer.source} />
           </div>
         </div>
         <div className={styles.priceCol}>
-          <p className={styles.price}>{money(offer.price)}</p>
-          {perUnit && <p className={styles.unit}>{perUnit}</p>}
+          {hasUnit ? (
+            <>
+              <span className={styles.unitPrice}>
+                {money(offer.unit_price)}
+                <span className={styles.unit}>/{offer.unit}</span>
+              </span>
+              <span className={styles.total}>{money(offer.price)} total</span>
+            </>
+          ) : (
+            <span className={styles.unitPrice}>{money(offer.price)}</span>
+          )}
         </div>
       </div>
     </Card>

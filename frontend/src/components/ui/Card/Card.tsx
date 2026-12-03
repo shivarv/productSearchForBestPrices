@@ -3,8 +3,12 @@ import styles from "./Card.module.css";
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
   muted?: boolean;
+  interactive?: boolean;
 }
 
-export function Card({ muted, className = "", ...rest }: Props) {
-  return <div className={`${styles.card} ${muted ? styles.muted : ""} ${className}`} {...rest} />;
+export function Card({ muted, interactive, className = "", ...rest }: Props) {
+  const classes = [styles.card, muted && styles.muted, interactive && styles.interactive, className]
+    .filter(Boolean)
+    .join(" ");
+  return <div className={classes} {...rest} />;
 }

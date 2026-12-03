@@ -4,10 +4,11 @@ import styles from "./Input.module.css";
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
-  hint?: string;
+  prefix?: string;
+  suffix?: string;
 }
 
-export function Input({ label, hint, id, className = "", ...rest }: Props) {
+export function Input({ label, prefix, suffix, id, className = "", ...rest }: Props) {
   const autoId = useId();
   const inputId = id ?? autoId;
   return (
@@ -17,8 +18,15 @@ export function Input({ label, hint, id, className = "", ...rest }: Props) {
           {label}
         </label>
       )}
-      <input id={inputId} className={styles.input} {...rest} />
-      {hint && <span className={styles.hint}>{hint}</span>}
+      <div className={styles.control}>
+        {prefix && <span className={`${styles.adornment} ${styles.prefix}`}>{prefix}</span>}
+        <input
+          id={inputId}
+          className={`${styles.input} ${prefix ? styles.withPrefix : ""}`}
+          {...rest}
+        />
+        {suffix && <span className={`${styles.adornment} ${styles.suffix}`}>{suffix}</span>}
+      </div>
     </div>
   );
 }

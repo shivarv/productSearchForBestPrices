@@ -1,5 +1,7 @@
 @reference "../../../styles/theme.css";
 
-.container { @apply mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8; }
-.heading { @apply mb-1 text-xl font-semibold sm:text-2xl; }
-.subtitle { @apply mb-6 text-sm text-slate-500; }
+.container { @apply mx-auto w-full max-w-5xl px-4 pt-6 pb-16 sm:px-6 sm:pt-10; }
+.head { @apply mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between; }
+.heading { @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl; }
+.subtitle { @apply mt-1.5 max-w-2xl text-sm text-slate-500 sm:text-base; }
+.actions { @apply flex flex-wrap gap-2; }

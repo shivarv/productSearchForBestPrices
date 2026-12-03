@@ -33,7 +33,11 @@ class MockProvider(PriceProvider):
     def search(self, query: str, zip_code: str | None = None, limit: int = 10) -> list[Offer]:
         q = query.lower().strip()
         items = next((v for k, v in _CATALOG.items() if k in q or q in k), None)
-        if items is None:
+        if items is not None:
+            words = q.split()
+            exact = [it for it in items if all(w in it[0].lower() for w in words)]
+            items = exact or items
+        else:
             items = [(f"{query.title()}, 1 ct", 4.99), (f"{query.title()} Value Pack, 3 ct", 12.49)]
 
         seed = int(hashlib.sha256(f"{q}|{zip_code}|{date.today()}".encode()).hexdigest(), 16)

@@ -1,9 +1,12 @@
 @reference "../styles/theme.css";
 
-.section { @apply mb-6; }
-.toolbar { @apply mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between; }
-.toolbarActions { @apply flex flex-wrap gap-2; }
+.section { @apply mb-8; }
+.resultsHead {
+  @apply mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+}
 .resultsTitle { @apply text-sm text-slate-600; }
+.resultsQuery { @apply font-semibold text-slate-900; }
 .stack { @apply flex flex-col gap-3; }
-.warning { @apply mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800; }
-.error { @apply mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700; }
+.warning { @apply mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800; }
+.error { @apply mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700; }
+.cardTitle { @apply mb-4 text-sm font-semibold text-slate-800; }

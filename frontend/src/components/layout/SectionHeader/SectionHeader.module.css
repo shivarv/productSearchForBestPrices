@@ -1,0 +1,5 @@
+@reference "../../../styles/theme.css";
+
+.head { @apply mb-3 flex items-center justify-between gap-3; }
+.title { @apply text-sm font-semibold text-slate-800; }
+.meta { @apply text-xs text-slate-500; }

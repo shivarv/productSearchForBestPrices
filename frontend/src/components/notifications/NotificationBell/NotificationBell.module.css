@@ -1,7 +1,11 @@
 @reference "../../../styles/theme.css";
 
-.bell { @apply relative rounded-lg p-2 text-slate-600 hover:bg-slate-100; }
+.bell {
+  @apply relative flex h-10 w-10 items-center justify-center rounded-xl text-slate-600
+    transition-colors hover:bg-slate-100 hover:text-slate-900;
+}
+.active { @apply bg-slate-100 text-slate-900; }
 .count {
-  @apply absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full
-    bg-deal px-1 text-[10px] font-bold text-white;
+  @apply absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full
+    bg-deal px-1 text-[10px] leading-none font-bold text-white ring-2 ring-white;
 }

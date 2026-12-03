@@ -6,12 +6,11 @@ import { Input } from "../../ui/Input/Input";
 import styles from "./TrackForm.module.css";
 
 interface Props {
-  initialQuery?: string;
   onSubmit: (data: TrackedItemCreate) => Promise<unknown>;
 }
 
-export function TrackForm({ initialQuery = "", onSubmit }: Props) {
-  const [query, setQuery] = useState(initialQuery);
+export function TrackForm({ onSubmit }: Props) {
+  const [query, setQuery] = useState("");
   const [target, setTarget] = useState("");
   const [drop, setDrop] = useState("15");
   const [zip, setZip] = useState("");
@@ -41,8 +40,9 @@ export function TrackForm({ initialQuery = "", onSubmit }: Props) {
   return (
     <form className={styles.form} onSubmit={submit}>
       <Input
+        className={styles.query}
         label="What to watch"
-        placeholder="chicken breast"
+        placeholder="e.g. chicken breast"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         required
@@ -50,7 +50,9 @@ export function TrackForm({ initialQuery = "", onSubmit }: Props) {
       />
       <Input
         label="Target price"
-        hint="per lb / gal / each"
+        placeholder="Any"
+        prefix="$"
+        suffix="/unit"
         type="number"
         step="0.01"
         min="0"
@@ -58,7 +60,8 @@ export function TrackForm({ initialQuery = "", onSubmit }: Props) {
         onChange={(e) => setTarget(e.target.value)}
       />
       <Input
-        label="Alert on drop %"
+        label="Alert on drop"
+        suffix="%"
         type="number"
         min="1"
         max="89"
@@ -66,14 +69,16 @@ export function TrackForm({ initialQuery = "", onSubmit }: Props) {
         onChange={(e) => setDrop(e.target.value)}
       />
       <Input
-        label="Zip"
+        className={styles.zip}
+        label="Zip code"
+        placeholder="Optional"
         inputMode="numeric"
         pattern="\d{5}"
         maxLength={5}
         value={zip}
-        onChange={(e) => setZip(e.target.value)}
+        onChange={(e) => setZip(e.target.value.replace(/\D/g, ""))}
       />
-      <Button type="submit" disabled={saving}>
+      <Button type="submit" icon="plus" disabled={saving} className={styles.submit}>
         {saving ? "Adding…" : "Track"}
       </Button>
       {error && <p className={styles.error}>{error}</p>}

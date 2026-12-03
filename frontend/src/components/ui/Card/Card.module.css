@@ -1,4 +1,7 @@
 @reference "../../../styles/theme.css";
 
-.card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5; }
-.muted { @apply opacity-60; }
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white p-4 shadow-(--shadow-card) sm:p-5;
+}
+.interactive { @apply transition-shadow hover:shadow-(--shadow-card-hover); }
+.muted { @apply bg-slate-50/80; }

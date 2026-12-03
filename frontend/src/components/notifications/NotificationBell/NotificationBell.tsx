@@ -1,17 +1,18 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useNotificationsBadge } from "../../../hooks/NotificationsContext";
+import { Icon } from "../../ui/Icon/Icon";
 import styles from "./NotificationBell.module.css";
 
 export function NotificationBell() {
   const { unread } = useNotificationsBadge();
   return (
-    <Link to="/notifications" className={styles.bell} aria-label={`${unread} unread alerts`}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-      </svg>
+    <NavLink
+      to="/notifications"
+      className={({ isActive }) => `${styles.bell} ${isActive ? styles.active : ""}`}
+      aria-label={`Alerts, ${unread} unread`}
+    >
+      <Icon name="bell" size={18} />
       {unread > 0 && <span className={styles.count}>{unread > 99 ? "99+" : unread}</span>}
-    </Link>
+    </NavLink>
   );
 }

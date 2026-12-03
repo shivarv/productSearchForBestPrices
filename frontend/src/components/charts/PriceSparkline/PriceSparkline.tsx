@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { trackedItemsApi } from "../../../api/endpoints";
 import { money } from "../../../utils/format";
 import styles from "./PriceSparkline.module.css";
 
 const W = 300;
-const H = 48;
+const H = 56;
+const PAD = 6;
 
-/** Best comparable price per check, as a tiny line chart. */
+/** Lowest comparable price per check over the last 30 days. */
 export function PriceSparkline({ itemId, refreshKey }: { itemId: number; refreshKey?: unknown }) {
   const [points, setPoints] = useState<number[]>([]);
+  const gradientId = useId();
 
   useEffect(() => {
     trackedItemsApi
@@ -25,26 +27,46 @@ export function PriceSparkline({ itemId, refreshKey }: { itemId: number; refresh
       .catch(() => setPoints([]));
   }, [itemId, refreshKey]);
 
-  if (points.length < 2) {
-    return <p className={styles.empty}>History appears after a few checks.</p>;
+  const min = points.length ? Math.min(...points) : 0;
+  const max = points.length ? Math.max(...points) : 0;
+
+  if (points.length < 2 || max === min) {
+    return (
+      <div className={styles.empty}>
+        {points.length < 2
+          ? "Price history builds up after a few checks"
+          : `Steady at ${money(min)} across ${points.length} checks`}
+      </div>
+    );
   }
 
-  const min = Math.min(...points);
-  const max = Math.max(...points);
-  const span = max - min || 1;
-  const d = points
-    .map((p, i) => {
-      const x = (i / (points.length - 1)) * W;
-      const y = H - 4 - ((p - min) / span) * (H - 8);
-      return `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
+  const coords = points.map((p, i) => [
+    (i / (points.length - 1)) * W,
+    PAD + (1 - (p - min) / (max - min)) * (H - PAD * 2),
+  ]);
+  const line = coords.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const area = `${line} L${W},${H} L0,${H} Z`;
+  const [lastX, lastY] = coords[coords.length - 1];
 
   return (
-    <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"
-         role="img" aria-label={`Price range ${money(min)} to ${money(max)}`}>
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="2"
-            vectorEffect="non-scaling-stroke" />
-    </svg>
+    <div className={styles.wrap}>
+      <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"
+           role="img" aria-label={`30-day price range ${money(min)} to ${money(max)}`}>
+        <defs>
+          <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill={`url(#${gradientId})`} />
+        <path d={line} fill="none" stroke="currentColor" strokeWidth="2"
+              vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <circle cx={lastX} cy={lastY} r="3" fill="currentColor" />
+      </svg>
+      <div className={styles.legend}>
+        <span>30-day low <span className={styles.legendValue}>{money(min)}</span></span>
+        <span>high <span className={styles.legendValue}>{money(max)}</span></span>
+      </div>
+    </div>
   );
 }

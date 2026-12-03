@@ -45,7 +45,7 @@ class NotificationService:
             f"{best.title} at {best.retailer or best.source} — {price_label}",
         ]
         if item.target_price is not None:
-            lines.append(f"Your target: ${item.target_price}")
+            lines.append(f"Your target: ${item.target_price:.2f}/{best.unit or 'unit'}")
         if deal.baseline is not None:
             lines.append(f"Typical (30-day median): ${deal.baseline:.2f}")
         if best.url:

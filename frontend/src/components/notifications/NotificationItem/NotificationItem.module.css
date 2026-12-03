@@ -1,7 +1,16 @@
 @reference "../../../styles/theme.css";
 
-.row { @apply flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between; }
-.title { @apply text-sm font-semibold; }
-.unread { @apply border-l-4 border-l-brand-500; }
-.message { @apply mt-1 text-sm whitespace-pre-line break-words text-slate-600; }
-.meta { @apply mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500; }
+.row { @apply flex gap-3 sm:gap-4; }
+.icon { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl; }
+.targetHit { @apply bg-red-50 text-red-600; }
+.belowBaseline { @apply bg-brand-50 text-brand-600; }
+.allTimeLow { @apply bg-amber-50 text-amber-600; }
+.link { @apply inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:underline; }
+.body { @apply min-w-0 flex-1; }
+.titleRow { @apply flex items-start justify-between gap-3; }
+.title { @apply text-sm leading-5 font-semibold text-slate-900; }
+.unreadDot { @apply mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-500; }
+.message { @apply mt-1 mb-1 text-sm break-words whitespace-pre-line text-slate-600; }
+.meta { @apply mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500; }
+.spacer { @apply flex-1; }
+.read { @apply opacity-75; }

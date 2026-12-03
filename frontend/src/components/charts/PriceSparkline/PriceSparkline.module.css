@@ -1,4 +1,10 @@
 @reference "../../../styles/theme.css";
 
-.svg { @apply h-12 w-full text-brand-600; }
-.empty { @apply text-xs text-slate-400; }
+.wrap { @apply flex flex-col gap-1.5; }
+.svg { @apply h-14 w-full text-brand-600; }
+.legend { @apply flex justify-between text-[11px] text-slate-500 tabular-nums; }
+.legendValue { @apply font-semibold text-slate-700; }
+.empty {
+  @apply flex h-14 items-center justify-center rounded-xl border border-dashed border-slate-200
+    text-xs text-slate-400;
+}
