@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     serpapi_key: str = ""
     kroger_client_id: str = ""
     kroger_client_secret: str = ""
+    default_zip_code: str = ""
 
     smtp_host: str = "localhost"
     smtp_port: int = 1025

@@ -14,7 +14,9 @@ def build_providers(settings: Settings) -> dict[str, PriceProvider]:
     factories = {
         "mock": lambda: MockProvider(),
         "serpapi_google_shopping": lambda: SerpApiGoogleShoppingProvider(settings.serpapi_key),
-        "kroger": lambda: KrogerProvider(settings.kroger_client_id, settings.kroger_client_secret),
+        "kroger": lambda: KrogerProvider(
+            settings.kroger_client_id, settings.kroger_client_secret, settings.default_zip_code
+        ),
     }
     providers: dict[str, PriceProvider] = {}
     for name in settings.provider_list:

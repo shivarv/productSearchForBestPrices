@@ -4,6 +4,11 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  /* Scale the whole layout (text, spacing, max-width are all rem) on big screens
+     so wide windows look like a laptop-sized view instead of a small centered column. */
+  html {
+    font-size: clamp(100%, 1.25vw, 140%);
+  }
   body {
     @apply min-h-screen bg-slate-50 font-sans text-slate-900 antialiased;
   }

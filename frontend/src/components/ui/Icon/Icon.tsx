@@ -29,8 +29,8 @@ interface Props extends SVGProps<SVGSVGElement> {
 export function Icon({ name, size = 16, ...rest }: Props) {
   return (
     <svg
-      width={size}
-      height={size}
+      width={`${size / 16}rem`}
+      height={`${size / 16}rem`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
